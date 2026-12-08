@@ -1,0 +1,205 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-deep: var(--deep);
+  --color-surface: var(--surface);
+  --color-star: var(--star);
+  --color-nebula: var(--nebula);
+  --color-polaroid: var(--polaroid);
+  --color-polaroid-foreground: var(--polaroid-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Dark space theme is the only theme. #05070d / #070a12 base, #2c67ed accent. */
+:root {
+  --radius: 1rem;
+  --background: oklch(0.129 0.015 266.4); /* #05070d */
+  --deep: oklch(0.146 0.018 266.8); /* #070a12 */
+  --surface: oklch(0.184 0.03 265.8);
+  --foreground: oklch(0.96 0.01 260);
+  --card: oklch(0.165 0.024 266 / 0.72);
+  --card-foreground: oklch(0.96 0.01 260);
+  --popover: oklch(0.165 0.024 266);
+  --popover-foreground: oklch(0.96 0.01 260);
+  --primary: oklch(0.557 0.212 263.3); /* #2c67ed */
+  --primary-glow: oklch(0.662 0.179 264.6);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.22 0.035 265);
+  --secondary-foreground: oklch(0.94 0.01 260);
+  --muted: oklch(0.2 0.025 265);
+  --muted-foreground: oklch(0.7 0.03 262);
+  --accent: oklch(0.25 0.06 264);
+  --accent-foreground: oklch(0.96 0.01 260);
+  --destructive: oklch(0.65 0.2 22);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.557 0.212 263.3 / 0.18);
+  --input: oklch(0.557 0.212 263.3 / 0.24);
+  --ring: oklch(0.557 0.212 263.3);
+  --star: oklch(0.97 0.02 250);
+  --nebula: oklch(0.45 0.18 270);
+  --polaroid: oklch(0.2 0.028 265);
+  --polaroid-foreground: oklch(0.88 0.02 260);
+  --chart-1: oklch(0.557 0.212 263.3);
+  --chart-2: oklch(0.662 0.179 264.6);
+  --chart-3: oklch(0.75 0.12 230);
+  --chart-4: oklch(0.6 0.15 290);
+  --chart-5: oklch(0.8 0.1 200);
+  --sidebar: oklch(0.146 0.018 266.8);
+  --sidebar-foreground: oklch(0.96 0.01 260);
+  --sidebar-primary: oklch(0.557 0.212 263.3);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.22 0.035 265);
+  --sidebar-accent-foreground: oklch(0.96 0.01 260);
+  --sidebar-border: oklch(0.557 0.212 263.3 / 0.18);
+  --sidebar-ring: oklch(0.557 0.212 263.3);
+
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-text: linear-gradient(120deg, var(--foreground) 10%, var(--primary-glow) 55%, var(--primary) 90%);
+  --gradient-line: linear-gradient(90deg, transparent, var(--primary), transparent);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent),
+    0 10px 40px -10px color-mix(in oklab, var(--primary) 55%, transparent);
+  --shadow-glow-strong: 0 0 0 1px color-mix(in oklab, var(--primary) 60%, transparent),
+    0 0 50px -6px color-mix(in oklab, var(--primary) 75%, transparent);
+  --shadow-card: 0 20px 50px -25px oklch(0 0 0 / 0.8);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background-color: var(--color-background);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 45%, transparent);
+  }
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--deep) 62%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--primary) 30%, transparent);
+}
+
+@utility glass-card {
+  background: linear-gradient(160deg, color-mix(in oklab, var(--surface) 75%, transparent), color-mix(in oklab, var(--deep) 80%, transparent));
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+@utility glow {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility glow-strong {
+  box-shadow: var(--shadow-glow-strong);
+}
+
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+
+@utility bg-gradient-line {
+  background-image: var(--gradient-line);
+}
+
+@utility text-gradient {
+  background-image: var(--gradient-text);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-glow {
+  text-shadow: 0 0 30px color-mix(in oklab, var(--primary) 55%, transparent);
+}
+
+@utility nebula-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  background: radial-gradient(circle, color-mix(in oklab, var(--nebula) 55%, transparent), transparent 70%);
+}
+
+@utility caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--primary-glow);
+  margin-left: 4px;
+  vertical-align: -0.12em;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

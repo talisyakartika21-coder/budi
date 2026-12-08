@@ -1,0 +1,63 @@
+CARA PAKAI (VS Code + Netlify + database komentar)
+====================================================
+
+1. BUKA DI VS CODE
+   - Ekstrak zip ini, lalu buka foldernya di VS Code (File → Open Folder).
+
+2. INSTALL DEPENDENSI (butuh Node.js, saran pakai bun)
+   - Buka terminal di VS Code (Ctrl + `), lalu jalankan:
+       npm install
+     atau kalau punya bun:
+       bun install
+
+3. JALANKAN WEB DI KOMPUTER
+       npm run dev
+   - Buka alamat yang muncul (biasanya http://localhost:8080).
+
+4. DATABASE KOMENTAR (sudah siap pakai)
+   - File .env di folder ini sudah berisi URL + kunci database,
+     jadi komentar pengunjung langsung jalan tanpa setting apa-apa.
+   - Kalau mau pakai database Supabase sendiri, ganti isi .env:
+       VITE_SUPABASE_URL=URL_PROJECT_KAMU
+       VITE_SUPABASE_PUBLISHABLE_KEY=KUNCI_PUBLISHABLE_KAMU
+     lalu jalankan query SQL di bawah di SQL Editor database kamu.
+
+5. QUERY SQL TABEL KOMENTAR (hanya kalau bikin database baru)
+
+   CREATE TABLE public.visitor_comments (
+     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+     name text NOT NULL DEFAULT 'Pengunjung' CHECK (char_length(name) BETWEEN 1 AND 60),
+     body text NOT NULL CHECK (char_length(body) BETWEEN 2 AND 500),
+     avatar text CHECK (avatar IS NULL OR (char_length(avatar) <= 150000 AND avatar LIKE 'data:image/%')),
+     created_at timestamptz NOT NULL DEFAULT now()
+   );
+
+   ALTER TABLE public.visitor_comments ENABLE ROW LEVEL SECURITY;
+   GRANT SELECT, INSERT ON public.visitor_comments TO anon, authenticated;
+
+   CREATE POLICY "Anyone can read comments" ON public.visitor_comments
+     FOR SELECT TO anon, authenticated USING (true);
+
+   CREATE POLICY "Anyone can post a comment" ON public.visitor_comments
+     FOR INSERT TO anon, authenticated WITH CHECK (true);
+
+   CREATE INDEX visitor_comments_created_at_idx ON public.visitor_comments (created_at DESC);
+
+6. DEPLOY KE NETLIFY
+   - Di dashboard Netlify: Add new site → Import an existing project → GitHub.
+   - Build command : npm run build
+   - Publish directory : dist
+   - Tambahkan Environment Variables (Site settings → Environment variables):
+       VITE_SUPABASE_URL
+       VITE_SUPABASE_PUBLISHABLE_KEY
+     isinya sama dengan yang ada di file .env.
+   - Deploy. Web kamu online.
+
+Catatan:
+- Semua teks/profile ada di src/data/profile.ts.
+- Komponen halaman ada di src/components/sections/.
+- Kalau mau upload ke GitHub sendiri:
+    git init && git add -A && git commit -m "portfolio"
+    lalu bikin repo kosong di GitHub dan:
+    git remote add origin https://github.com/USERNAME/REPO.git
+    git push -u origin main
